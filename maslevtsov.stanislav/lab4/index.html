@@ -8,28 +8,44 @@
   </head>
   <body>
     <main>
-      <h1>Лабораторная работа 4</h1>
+      <section class="forms" data-testid="entity-list">
+        <form id="user-form" data-testid="entity-form" class="form">
+          <h2>Добавить пользователя</h2>
 
-      <form id="user-form" data-testid="entity-form">
-        <input
-          type="number"
-          name="user-id"
-          placeholder="ID пользователя"
-          required
-        />
+          <label>
+            ID:
+            <input type="number" id="user-id" required />
+          </label>
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Имя пользователя"
-          required
-        />
+          <label>
+            Имя:
+            <input type="text" id="user-name" required />
+          </label>
 
-        <button type="submit">Добавить</button>
-      </form>
+          <button type="submit">Добавить пользователя</button>
+        </form>
+
+        <form id="friend-form" data-testid="entity-form" class="form">
+          <h2>Добавить друга</h2>
+
+          <label>
+            ID пользователя:
+            <input type="number" id="owner-id" required />
+          </label>
+
+          <label>
+            ID друга:
+            <input type="number" id="friend-id" required />
+          </label>
+
+          <button type="button" id="add-friend">Добавить друга</button>
+
+          <button type="button" id="remove-friend">Удалить друга</button>
+        </form>
+      </section>
 
       <section
-        id="users-list"
+        id="user-list"
         data-testid="entity-list"
         aria-label="Список элементов"
       ></section>

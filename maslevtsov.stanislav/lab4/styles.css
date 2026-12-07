@@ -4,10 +4,11 @@
 
 body {
   margin: 0;
+  padding: 20px;
 }
 
 main {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -15,30 +16,86 @@ h1 {
   text-align: center;
 }
 
-form {
+.forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.form {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
-  margin-bottom: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 5px;
+}
+
+.form h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 input {
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  flex: 1;
-  min-width: 120px;
 }
 
 button {
-  padding: 10px 15px;
+  padding: 10px;
   border: none;
-  border-radius: 5px;
-  background: #3478db;
+  border-radius: 4px;
+  background: #3478d4;
   color: white;
   cursor: pointer;
 }
 
 button:hover {
   background: #245da8;
+}
+
+#remove-friend {
+  background: #777;
+}
+
+#remove-friend:hover {
+  background: #555;
+}
+
+#user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.user-card {
+  padding: 15px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.user-card h2 {
+  margin-top: 0;
+}
+
+.user-card p {
+  overflow-wrap: anywhere;
+}
+
+.delete-user {
+  width: 100%;
+  background: #d94343;
+}
+
+.delete-user:hover {
+  background: #b52e2e;
 }
