@@ -63,7 +63,9 @@ export function getUniqueFriends(users) {
 }
 
 export function findUsersWithFriend(users, targetId) {
-  return users.filter((user) => user.friends.includes(targetId));
+  return users
+    .filter((user) => user.friends.includes(targetId))
+    .map((user) => user.name);
 }
 
 export function findUsersAboveFriendCount(users, count) {
