@@ -51,7 +51,7 @@ export function groupUsersByFriendCount(users) {
   return result;
 }
 
-export function getUniqueFriendIds(users) {
+export function getUniqueFriends(users) {
   const result = new Set();
   for (const user of users) {
     for (const friendId of user.friends) {
