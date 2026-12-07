@@ -51,7 +51,7 @@ async function performAsync(action) {
 }
 
 function renderUsers() {
-  const userList = document.querySelector('#user-list');
+  const userList = document.querySelector('[data-testid="entity-list"]');
   userList.innerHTML = '';
 
   if (users.length === 0) {
@@ -75,6 +75,7 @@ function renderUsers() {
     }`;
 
     const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
     deleteButton.textContent = 'Удалить пользователя';
     deleteButton.classList.add('delete-user');
 
@@ -90,28 +91,32 @@ function renderUsers() {
   });
 }
 
-document.querySelector('#user-form').addEventListener('submit', (event) => {
+document
+  .querySelector('[data-testid="entity-form"]')
+  .addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const id = Number(event.target.elements.namedItem('id').value);
+    const name = event.target.elements.namedItem('name').value.trim();
+
+    performAsync(() => {
+      if (users.some((user) => user.id === id)) {
+        throw new Error('Пользователь с таким ID уже существует');
+      }
+
+      users.push(new User(id, name));
+    }).then((success) => {
+      if (success) {
+        event.target.reset();
+      }
+    });
+  });
+
+document.querySelector('#friend-form').addEventListener('submit', (event) => {
   event.preventDefault();
 
-  const id = Number(document.querySelector('#user-id').value);
-  const name = document.querySelector('#user-name').value.trim();
-
-  performAsync(() => {
-    if (users.some((user) => user.id === id)) {
-      throw new Error('Пользователь с таким ID уже существует');
-    }
-
-    users.push(new User(id, name));
-  }).then((success) => {
-    if (success) {
-      event.target.reset();
-    }
-  });
-});
-
-document.querySelector('#add-friend').addEventListener('click', () => {
-  const ownerId = Number(document.querySelector('#owner-id').value);
-  const friendId = Number(document.querySelector('#friend-id').value);
+  const ownerId = Number(event.target.elements.namedItem('ownerId').value);
+  const friendId = Number(event.target.elements.namedItem('friendId').value);
 
   performAsync(() => {
     const user = users.find((item) => item.id === ownerId);
@@ -125,9 +130,10 @@ document.querySelector('#add-friend').addEventListener('click', () => {
   });
 });
 
-document.querySelector('#remove-friend').addEventListener('click', () => {
-  const ownerId = Number(document.querySelector('#owner-id').value);
-  const friendId = Number(document.querySelector('#friend-id').value);
+document.querySelector('.remove-friend').addEventListener('click', () => {
+  const form = document.querySelector('#friend-form');
+  const ownerId = Number(form.elements.namedItem('ownerId').value);
+  const friendId = Number(form.elements.namedItem('friendId').value);
 
   performAsync(() => {
     const user = users.find((item) => item.id === ownerId);

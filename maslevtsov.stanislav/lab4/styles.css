@@ -26,10 +26,10 @@ h1 {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 20px;
   background: white;
-  border-radius: 5px;
+  border-radius: 8px;
 }
 
 .form h2 {
@@ -44,9 +44,9 @@ label {
 }
 
 input {
-  padding: 10px;
+  padding: 8px;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 button {
@@ -62,15 +62,15 @@ button:hover {
   background: #245da8;
 }
 
-#remove-friend {
+.remove-friend {
   background: #777;
 }
 
-#remove-friend:hover {
+.remove-friend:hover {
   background: #555;
 }
 
-#user-list {
+.user-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 15px;
@@ -79,8 +79,7 @@ button:hover {
 .user-card {
   padding: 15px;
   background: white;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: 8px;
 }
 
 .user-card h2 {

@@ -62,7 +62,7 @@ export function getUniqueFriends(users) {
   return [...result];
 }
 
-export function getUsersWithCommonFriend(users, targetId) {
+export function findUsersWithFriend(users, targetId) {
   const target = users.find((user) => user.id === targetId);
   if (!target) {
     return [];
