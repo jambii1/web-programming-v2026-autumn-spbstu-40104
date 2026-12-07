@@ -63,8 +63,18 @@ export function getUniqueFriends(users) {
 }
 
 export function findUsersWithFriend(users, targetId) {
+  const target = users.find((user) => user.id === targetId);
+
+  if (!target) {
+    return [];
+  }
+
   return users
-    .filter((user) => user.friends.includes(targetId))
+    .filter(
+      (user) =>
+        user.id !== targetId &&
+        user.friends.some((id) => target.friends.includes(id)),
+    )
     .map((user) => user.name);
 }
 
