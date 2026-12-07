@@ -63,23 +63,13 @@ export function getUniqueFriends(users) {
 }
 
 export function findUsersWithFriend(users, targetId) {
-  const target = users.find((user) => user.id === targetId);
-  if (!target) {
-    return [];
-  }
-
-  const targetFriends = new Set(target.friends);
-
-  return users.filter(
-    (user) =>
-      user.id !== targetId && user.friends.some((id) => targetFriends.has(id)),
-  );
+  return users.filter((user) => user.friends.includes(targetId));
 }
 
-export function getUsersWithMoreFriendsThan(users, count) {
+export function findUsersAboveFriendCount(users, count) {
   return users.filter((user) => user.friendCount > count);
 }
 
-export function getUsersWithoutFriends(users) {
+export function findUsersWithoutFriends(users) {
   return users.filter((user) => user.friendCount === 0);
 }
