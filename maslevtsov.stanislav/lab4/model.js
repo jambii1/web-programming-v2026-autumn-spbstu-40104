@@ -69,9 +69,13 @@ export function findUsersWithFriend(users, targetId) {
 }
 
 export function findUsersAboveFriendCount(users, count) {
-  return users.filter((user) => user.friendCount > count);
+  return users
+    .filter((user) => user.friendCount > count)
+    .map((user) => user.name);
 }
 
 export function findUsersWithoutFriends(users) {
-  return users.filter((user) => user.friendCount === 0);
+  return users
+    .filter((user) => user.friendCount === 0)
+    .map((user) => user.name);
 }
