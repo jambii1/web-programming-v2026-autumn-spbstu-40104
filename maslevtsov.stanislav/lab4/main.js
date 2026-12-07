@@ -77,7 +77,7 @@ function renderUsers() {
 
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
-    deleteButton.dataset.testid = 'delete-button';
+    deleteButton.dataset.testid = 'delete-entity';
     deleteButton.textContent = 'Удалить пользователя';
     deleteButton.classList.add('delete-user');
 
