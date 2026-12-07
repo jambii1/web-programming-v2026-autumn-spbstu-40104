@@ -61,6 +61,7 @@ function renderUsers() {
 
   users.forEach((user) => {
     const card = document.createElement('article');
+    card.dataset.testid = 'entity-card';
     card.classList.add('user-card');
 
     const name = document.createElement('h2');
