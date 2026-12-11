@@ -1,9 +1,67 @@
-import {StrictMode} from 'react';
+import React, {StrictMode, useState} from 'react';
 import {createRoot} from 'react-dom/client';
+
 import './styles.css';
 
+import {BookList} from './components/BookList';
+import {Cart} from './components/Cart';
+
+const books = [
+  {id: 1, title: 'a', author: 'ab', price: 500},
+  {id: 2, title: 'b', author: 'bc', price: 450},
+  {id: 3, title: 'c', author: 'cd', price: 700},
+];
+
+function addBookToCart(cart, book) {
+  const exists = cart.find((item) => item.id === book.id);
+
+  if (exists) {
+    return cart.map((item) =>
+      item.id === book.id ? {...item, count: item.count + 1} : item,
+    );
+  }
+
+  return [...cart, {...book, count: 1}];
+}
+
+function changeBookCountInCart(cart, id, amount) {
+  return cart
+    .map((item) =>
+      item.id === id ? {...item, count: item.count + amount} : item,
+    )
+    .filter((item) => item.count > 0);
+}
+
+function removeFromCart(cart, id) {
+  return cart.filter((item) => item.id !== id);
+}
+
+function calculateTotal(cart) {
+  return cart.reduce((sum, item) => sum + item.price * item.count, 0);
+}
+
 function App() {
-  return <h1>Замените этот компонент решением своего варианта</h1>;
+  const [cart, setCart] = useState([]);
+
+  return (
+    <main>
+      <BookList
+        books={books}
+        fAddBookToCart={(book) => setCart((cart) => addBookToCart(cart, book))}
+      />
+
+      <hr />
+
+      <Cart
+        items={cart}
+        total={calculateTotal(cart)}
+        fChangeBookCountInCart={(id, amount) =>
+          setCart((cart) => changeBookCountInCart(cart, id, amount))
+        }
+        fRemoveFromCart={(id) => setCart((cart) => removeFromCart(cart, id))}
+      />
+    </main>
+  );
 }
 
 const rootElement = document.querySelector('[data-testid="app"]');
