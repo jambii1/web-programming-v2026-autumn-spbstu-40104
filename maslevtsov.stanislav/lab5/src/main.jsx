@@ -47,7 +47,9 @@ function App() {
     <main>
       <BookList
         books={books}
-        fAddBookToCart={(book) => setCart((cart) => addBookToCart(cart, book))}
+        fAddBookToCart={(book) =>
+          setCart((oldCart) => addBookToCart(oldCart, book))
+        }
       />
 
       <hr />
@@ -56,9 +58,11 @@ function App() {
         items={cart}
         total={calculateTotal(cart)}
         fChangeBookCountInCart={(id, amount) =>
-          setCart((cart) => changeBookCountInCart(cart, id, amount))
+          setCart((oldCart) => changeBookCountInCart(oldCart, id, amount))
         }
-        fRemoveFromCart={(id) => setCart((cart) => removeFromCart(cart, id))}
+        fRemoveFromCart={(id) =>
+          setCart((oldCart) => removeFromCart(oldCart, id))
+        }
       />
     </main>
   );
