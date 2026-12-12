@@ -43,7 +43,7 @@ export class User {
 }
 
 export function groupUsersByFriendCount(users) {
-  const result = [];
+  const result = {};
   for (const user of users) {
     (result[user.friendCount] ??= []).push(user);
   }
