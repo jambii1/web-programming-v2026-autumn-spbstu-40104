@@ -1,3 +1,5 @@
+'use strict';
+
 import React from 'react';
 
 function CartItem({item, fChangeBookCountInCart, fRemoveFromCart}) {
